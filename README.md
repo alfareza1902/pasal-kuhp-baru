@@ -1,67 +1,76 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pasal KUHP Baru
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website buku pedoman **KUHP Baru** dengan UI/UX interaktif. Pengunjung dapat menelusuri pasal per kategori beserta status pasalnya, dan membaca berita hukum terkait. Konten dikelola melalui panel admin.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Daftar & detail pasal** dengan kategori dan status pasal (berlaku, kadaluwarsa, berubah, uji coba)
+- **Berita**: daftar berita, filter per kategori, berita unggulan, dan halaman penulis
+- **Panel admin (Filament)** untuk mengelola pasal, kategori pasal, berita, kategori berita, dan penulis
+- Optimasi performa halaman (lazy loading, preload), lihat [PERFORMANCE_OPTIMIZATION.md](PERFORMANCE_OPTIMIZATION.md)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Laravel 12 (PHP 8.2+)
+- Filament 3 (admin panel)
+- Tailwind CSS 4 + Vite
+- SQLite (default, bisa diganti MySQL)
 
-## Learning Laravel
+## Step to reproduce
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Prasyarat: PHP 8.2+, Composer, Node.js 18+, dan Git.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. Clone repository dan install dependensi:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   ```bash
+   git clone https://github.com/alfareza1902/pasal-kuhp-baru.git
+   cd pasal-kuhp-baru
+   composer install
+   npm install
+   ```
 
-## Laravel Sponsors
+2. Siapkan file environment dan application key:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   cp .env.example .env        # Windows PowerShell: copy .env.example .env
+   php artisan key:generate
+   ```
 
-### Premium Partners
+3. Siapkan database (default SQLite) dan link storage untuk upload gambar:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   ```bash
+   php artisan migrate         # jawab "yes" bila diminta membuat database.sqlite
+   php artisan storage:link
+   ```
 
-## Contributing
+   Untuk MySQL, ubah `DB_CONNECTION`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` sebelum migrate.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Buat akun admin untuk panel Filament:
 
-## Code of Conduct
+   ```bash
+   php artisan make:filament-user
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. Build aset dan jalankan server:
 
-## Security Vulnerabilities
+   ```bash
+   npm run build
+   php artisan serve
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Atau untuk mode development (server + Vite sekaligus): `composer run dev`.
 
-## License
+6. Buka:
+   - Website: http://localhost:8000
+   - Panel admin: http://localhost:8000/admin (login dengan akun dari langkah 4), lalu isi kategori, pasal, dan berita.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# KUHP_Baru
-Pengembangan Website Buku Pedoman KUHP Baru dengan UI/UX yang Interaktif disertai dengan status pasal.
->>>>>>> 601ff12131901fadef2993db4f27194efc63f872
-# Pasal_KUHP_baru
+## Rute utama
+
+| URL | Halaman |
+|---|---|
+| `/` | Landing page |
+| `/pasal`, `/pasal/{id}` | Daftar dan detail pasal |
+| `/news`, `/news/{slug}` | Daftar dan detail berita |
+| `/news/category/{slug}` | Berita per kategori |
+| `/author/{username}` | Profil penulis |
+| `/admin` | Panel admin Filament |
